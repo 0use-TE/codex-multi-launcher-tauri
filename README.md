@@ -2,6 +2,8 @@
 
 # Codex Multi Launcher
 
+> This repository contains the Windows x64 Tauri 2 port. See the [build and test guide](TAURI.md). The release links below point to the upstream Electron application.
+
 **Codex Multi Launcher (Codex 多开助手)** is a desktop profile manager for running multiple isolated Codex / ChatGPT windows on macOS and Windows. Each profile can use a separate ChatGPT account, API key, Base URL, model, app data directory, and selected conversation history.
 
 [![Latest release](https://img.shields.io/github/v/release/JqyModi/codex-multi-launcher?display_name=tag)](https://github.com/JqyModi/codex-multi-launcher/releases/latest)

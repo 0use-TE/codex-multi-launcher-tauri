@@ -606,18 +606,18 @@ export function App() {
   async function refresh() {
     setIsRefreshing(true);
     try {
-      const [environmentReport, profileList] = await Promise.all([
-        window.codexProfileManager.getEnvironmentReport(),
-        window.codexProfileManager.listProfiles(showDeletedProfiles)
+      const profileList = await window.codexProfileManager.listProfiles(showDeletedProfiles);
+      setProfiles(profileList);
+      const [runtime, environmentReport] = await Promise.all([
+        window.codexProfileManager.getRuntimeStatus(),
+        window.codexProfileManager.getEnvironmentReport()
       ]);
-      const runtime = await window.codexProfileManager.getRuntimeStatus();
       const runtimeMap = new Map(runtime.map((item) => [item.profileId, item]));
       const firstVisibleProfile = sortProfilesByRuntime(
         profileList.filter((profile) => profile.status !== "deleted"),
         runtimeMap
       )[0] ?? profileList[0] ?? null;
       setEnvironment(environmentReport);
-      setProfiles(profileList);
       setRuntimeStatuses(runtime);
       setSelectedProfileId((current) => profileList.some((profile) => profile.id === current) ? current : firstVisibleProfile?.id ?? null);
     } finally {
@@ -1126,6 +1126,11 @@ export function App() {
   }
 
   async function downloadUpdate() {
+    if ("__TAURI__" in window) {
+      setIsUpdateModalOpen(false);
+      await window.codexProfileManager.downloadUpdate();
+      return;
+    }
     setUpdateEvent({ state: "downloading", progress: 0, version: updateCheck?.latestVersion ?? undefined });
     await window.codexProfileManager.downloadUpdate();
   }

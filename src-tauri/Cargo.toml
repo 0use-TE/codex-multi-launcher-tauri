@@ -1,0 +1,21 @@
+[package]
+name = "codex-multi-launcher"
+version = "0.1.9"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+tauri = "2"
+serde_json = "1"
+rfd = "0.15"
+open = "5"
+tokio = { version = "1", features = ["sync"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.dev]
+debug = 0

@@ -50,6 +50,7 @@ async function readLogoDataUrl(): Promise<string> {
 
 async function resolveLogoPath(): Promise<string> {
   const candidates = [
+    path.resolve(moduleDirectory, "codex-logo.svg"),
     path.resolve(moduleDirectory, "../../assets/codex-logo.svg"),
     path.join(process.resourcesPath ?? "", "app.asar", "assets", "codex-logo.svg"),
     path.join(process.resourcesPath ?? "", "app", "assets", "codex-logo.svg"),

@@ -2,6 +2,8 @@
 
 # Codex Multi Launcher（Codex 多开助手）
 
+> 本仓库提供 Windows x64 的 Tauri 2 迁移版。请查看[构建与测试说明](TAURI.md)。下方发布链接指向上游 Electron 版本。
+
 **Codex 多开助手**是一款支持 macOS 和 Windows 的 Codex / ChatGPT 桌面多开与配置管理工具。每个配置都可以使用独立的 ChatGPT 账号、API Key、接口地址、模型、应用数据和指定历史对话。
 
 [![最新版本](https://img.shields.io/github/v/release/JqyModi/codex-multi-launcher?display_name=tag)](https://github.com/JqyModi/codex-multi-launcher/releases/latest)

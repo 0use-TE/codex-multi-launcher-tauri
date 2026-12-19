@@ -5,3 +5,8 @@ dist-app/
 build/
 .DS_Store
 npm-debug.log*
+/src-tauri/target/
+/src-tauri/gen/
+/src-tauri/runtime/
+/tauri-build.log
+/portable/

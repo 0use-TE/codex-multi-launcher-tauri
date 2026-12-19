@@ -36,8 +36,8 @@ async function listUnixProcesses(): Promise<ProcessRow[]> {
 }
 
 async function listWindowsProcesses(): Promise<ProcessRow[]> {
-  const script = "Get-CimInstance Win32_Process | Select-Object ProcessId,CommandLine | ConvertTo-Json -Compress";
-  const result = await execFileAsync("powershell.exe", ["-NoProfile", "-Command", script], { maxBuffer: 1024 * 1024 * 8 });
+  const script = "Get-CimInstance Win32_Process -Property ProcessId,CommandLine | Select-Object ProcessId,CommandLine | ConvertTo-Json -Compress";
+  const result = await execFileAsync("powershell.exe", ["-NoProfile", "-Command", script], { windowsHide: true, maxBuffer: 1024 * 1024 * 8 });
   if (!result.stdout.trim()) {
     return [];
   }
@@ -58,6 +58,7 @@ async function listWindowsProcesses(): Promise<ProcessRow[]> {
 }
 
 export async function getRuntimeStatus(profiles: ManagedProfile[]): Promise<ProfileRuntimeInfo[]> {
+  if (!profiles.length) return [];
   let processes: ProcessRow[];
 
   try {

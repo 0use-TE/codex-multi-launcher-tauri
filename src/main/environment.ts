@@ -1,4 +1,4 @@
-import { getAppPaths, getDefaultCodexAppPath, getRuntimePlatform, resolveCodexDesktopApp } from "./paths.js";
+import { getAppPaths, getRuntimePlatform, resolveCodexDesktopApp } from "./paths.js";
 import { isWritableDirectory, pathExists } from "./fs-utils.js";
 import { findExecutable } from "./executable-lookup.js";
 import type { EnvironmentCheck, EnvironmentReport } from "../shared/types.js";
@@ -9,7 +9,7 @@ function checkStatus(condition: boolean, failDetail: string, passDetail: string)
     : { status: "fail", detail: failDetail };
 }
 
-export async function getEnvironmentReport(codexAppPath = getDefaultCodexAppPath()): Promise<EnvironmentReport> {
+export async function getEnvironmentReport(codexAppPath?: string): Promise<EnvironmentReport> {
   const appPaths = getAppPaths();
   const desktopApp = resolveCodexDesktopApp(codexAppPath);
   const executablePath = desktopApp.executablePath;

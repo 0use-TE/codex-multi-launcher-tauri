@@ -316,7 +316,7 @@ function findRunningWindowsCodexAppExecutable(): string | null {
       "-NoProfile",
       "-Command",
       "(Get-Process -Name ChatGPT,Codex -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path -match '(?i)\\\\(ChatGPT|Codex)\\.exe$' -and $_.Path -notmatch '(?i)\\\\(resources|bin)\\\\' } | Select-Object -First 1 -ExpandProperty Path)"
-    ], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    ], { encoding: "utf8", windowsHide: true, stdio: ["ignore", "pipe", "ignore"] });
     return output.trim() || null;
   } catch {
     return null;
@@ -333,7 +333,7 @@ export function findWindowsCodexAppxDesktopApp(): WindowsAppxDesktopApp | null {
       "-NoProfile",
       "-Command",
       "$packages = @(); foreach ($pattern in 'OpenAI.Codex','OpenAI.ChatGPT','*OpenAI*Codex*','*OpenAI*ChatGPT*') { $packages += Get-AppxPackage -Name $pattern -ErrorAction SilentlyContinue }; $pkg = $packages | Select-Object -First 1; if ($pkg) { [xml]$manifest = Get-Content -Raw (Join-Path $pkg.InstallLocation 'AppxManifest.xml'); $ns = New-Object System.Xml.XmlNamespaceManager($manifest.NameTable); $ns.AddNamespace('f', $manifest.DocumentElement.NamespaceURI); $appId = $manifest.SelectSingleNode('/f:Package/f:Applications/f:Application', $ns).Id; foreach ($name in 'app\\ChatGPT.exe','app\\Codex.exe','ChatGPT.exe','Codex.exe') { $candidate = Join-Path $pkg.InstallLocation $name; if (Test-Path $candidate) { [PSCustomObject]@{ PackageName = $pkg.Name; PackageFullName = $pkg.PackageFullName; PackageFamilyName = $pkg.PackageFamilyName; ApplicationId = $appId; InstallLocation = $pkg.InstallLocation; ExecutablePath = $candidate } | ConvertTo-Json -Compress; break } } }"
-    ], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    ], { encoding: "utf8", windowsHide: true, stdio: ["ignore", "pipe", "ignore"] });
     const trimmed = output.trim();
     if (!trimmed) {
       return null;

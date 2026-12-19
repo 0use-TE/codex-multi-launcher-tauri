@@ -51,6 +51,7 @@ function launcherLogPath(profile: ManagedProfile): string {
 }
 
 function managerLaunchCommand(): { executablePath: string; args: string[] } {
+  if (process.env.TAURI_MANAGER_EXE) return { executablePath: process.env.TAURI_MANAGER_EXE, args: [] };
   const defaultApp = Boolean((process as NodeJS.Process & { defaultApp?: boolean }).defaultApp);
   if (!defaultApp) {
     return { executablePath: process.execPath, args: [] };

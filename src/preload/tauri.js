@@ -1,0 +1,40 @@
+const invoke = (channel, input = null) => window.__TAURI__.core.invoke("dispatch", { channel, input });
+
+const api = {
+  getAppInfo: () => invoke("app:get-info"),
+  getAnnouncement: (locale) => invoke("app:get-announcement", locale),
+  setLanguage: (locale) => invoke("app:set-language", locale),
+  dismissAnnouncement: (id) => invoke("app:dismiss-announcement", id),
+  trackAnnouncementClick: (id) => invoke("app:track-announcement-click", id),
+  checkForUpdates: () => invoke("app:check-for-updates"),
+  downloadUpdate: () => invoke("app:download-update"),
+  installUpdate: () => invoke("app:install-update"),
+  onUpdateEvent: () => () => {},
+  openExternalUrl: (url) => invoke("shell:open-external", url),
+  getEnvironmentReport: () => invoke("environment:get"),
+  getDiagnosticsReport: () => invoke("diagnostics:get"),
+  pickCodexAppPath: () => invoke("dialog:pick-codex-app-path"),
+  pickLauncherDirectory: () => invoke("dialog:pick-launcher-directory"),
+  revealPath: (path) => invoke("shell:reveal-path", path),
+  listProfiles: (includeDeleted) => invoke("profiles:list", includeDeleted),
+  listConfigBackups: (profileId) => invoke("profiles:backups", profileId),
+  restoreConfigBackup: (input) => invoke("profiles:restore-backup", input),
+  getRuntimeStatus: () => invoke("profiles:runtime"),
+  testProvider: (input) => invoke("provider:test", input),
+  testProfileProvider: (input) => invoke("profiles:test-provider", input),
+  listProviderModels: (input) => invoke("provider:models", input),
+  listProfileProviderModels: (input) => invoke("profiles:models", input),
+  startSubscriptionAuthorization: (input) => invoke("subscription-auth:start", input),
+  pollSubscriptionAuthorization: (sessionId) => invoke("subscription-auth:poll", sessionId),
+  cancelSubscriptionAuthorization: (sessionId) => invoke("subscription-auth:cancel", sessionId),
+  createProfile: (input) => invoke("profiles:create", input),
+  updateProfile: (input) => invoke("profiles:update", input),
+  reauthorizeSubscriptionProfile: (input) => invoke("profiles:reauthorize-subscription", input),
+  deleteProfile: (profileId) => invoke("profiles:delete", profileId),
+  permanentlyDeleteProfile: (profileId) => invoke("profiles:delete-permanently", profileId),
+  restoreProfile: (profileId) => invoke("profiles:restore", profileId),
+  generateLauncher: (profileId) => invoke("profiles:generate-launcher", profileId),
+  openProfile: (profileId) => invoke("profiles:open", profileId)
+};
+
+window.codexProfileManager = Object.freeze(api);
